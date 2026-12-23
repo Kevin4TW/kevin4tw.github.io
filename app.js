@@ -479,16 +479,34 @@ function viewer(canvas,range,auto,boat){
   else if(boat===true)liftTray.after(label)
   else panel.after(label)
  }
- function scaleBy(f,x=0,y=0){
+ function scaleBy(f,x=0,y=0,defer=false){
  pause()
  let old=zoom;zoom=base*Math.max(.65,Math.min(4,zoom/base*f))
  dx=x+(dx-x)*zoom/old;dy=y+(dy-y)*zoom/old
- if(Math.abs(zoom-base)<.001)dx=dy=0
- draw()
+ if(!defer&&Math.abs(zoom-base)<.001)dx=dy=0
+ if(!defer)draw()
  }
  slider.oninput=()=>scaleBy(+slider.value*base/(100*zoom))
  plus.onclick=()=>scaleBy(1.25);minus.onclick=()=>scaleBy(.8)
- mode.onclick=()=>{pan=!pan;mode.setAttribute('aria-pressed',pan);canvas.style.setProperty('touch-action',pan?'none':'pan-y','important');canvas.style.cursor=pan?'move':'grab'}
+ range.step='0.01'
+ let scrollTouch=false,frame=0
+ const touchHelp=document.createElement('div')
+ touchHelp.className='touchHelp'
+ touchHelp.innerHTML='<span></span><button type="button"></button>'
+ panel.after(touchHelp)
+ const [hint,toggle]=touchHelp.children
+ function updateTouch(){
+  canvas.parentElement.classList.toggle('directTouch',!scrollTouch)
+  canvas.style.setProperty('touch-action',scrollTouch?'pan-y pinch-zoom':'none','important')
+  hint.textContent=scrollTouch?'Swipe to scroll the page.':(pan?'Drag to pan.':'Drag to rotate.')+' Pinch to zoom. Slide two fingers to pan.'
+  toggle.textContent=scrollTouch?'Control model':'Scroll page'
+ }
+ toggle.onclick=()=>{scrollTouch=!scrollTouch;updateTouch()}
+ mode.onclick=()=>{pan=!pan;scrollTouch=false;mode.setAttribute('aria-pressed',pan);canvas.style.cursor=pan?'move':'grab';updateTouch()}
+ updateTouch()
+ function requestDraw(){
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})
+ }
  reset.onclick=()=>{pause();zoom=base;dx=dy=0;range.value=boat===4?-24:boat===3?-12:boat===2?38:boat?-28:-20;tilt=boat===3?.86:boat?.32:1.05;if(boat===true&&layer<2){tilt=1.49;range.value=0;zoom=layer===0?1.34:(version.selectedIndex?1.85:1.97)}
  if(pan)mode.click();draw()}
  canvas.addEventListener('wheel',e=>{
@@ -506,7 +524,7 @@ function viewer(canvas,range,auto,boat){
   const r=boxMarker.getBoundingClientRect()
   if(!boxMarker.hidden&&boxMarker.offsetWidth&&Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<Math.max(23,canvas.clientWidth*.07*zoom))inspectEnclosure()
  })
- canvas.addEventListener("click",e=>{if(wasDrag&&e.detail)e.stopImmediatePropagation()},true);canvas.onpointerdown=e=>{startXY=[e.clientX,e.clientY];wasDrag=fingers.size>0;pause();fingers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId)}
+ canvas.addEventListener("click",e=>{if(wasDrag&&e.detail)e.stopImmediatePropagation()},true);canvas.onpointerdown=e=>{if(e.pointerType==="touch"&&scrollTouch)return;startXY=[e.clientX,e.clientY];wasDrag=fingers.size>0;pause();fingers.set(e.pointerId,[e.clientX,e.clientY]);e.target.setPointerCapture(e.pointerId)}
  canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>fingers.delete(e.pointerId)
 
 
@@ -521,11 +539,28 @@ function viewer(canvas,range,auto,boat){
  if(fingers.size===2){
  let [u,v]=[...fingers.entries()].find(([id])=>id!==e.pointerId)[1]
  let r=canvas.getBoundingClientRect()
- scaleBy(Math.hypot(e.clientX-u,e.clientY-v)/Math.max(1,Math.hypot(x-u,y-v)),(x+u-2*r.left)/r.width-1,1-(y+v-2*r.top)/r.height)
+ scaleBy(Math.hypot(e.clientX-u,e.clientY-v)/Math.max(1,Math.hypot(x-u,y-v)),(x+u-2*r.left)/r.width-1,1-(y+v-2*r.top)/r.height,true)
  dx+=mx/r.width;dy-=my/r.height
  }else if(pan||e.shiftKey){dx+=2*mx/canvas.clientWidth;dy-=2*my/canvas.clientHeight}
- else{range.value=(+range.value+540+mx)%360-180;tilt=Math.max(-1.5,Math.min(1.5,tilt+my*.01))}
- draw()}
+ else{
+  const touch=e.pointerType==='touch'
+  const speed=touch?Math.min(.85,260/canvas.clientWidth):1
+  range.value=(+range.value+540+mx*speed)%360-180
+  tilt=Math.max(-1.5,Math.min(1.5,tilt+my*(touch?Math.min(.009,2.9/canvas.clientHeight):.01)))
+ }
+ requestDraw()}
+ if(!boat||boat===4||boat===true){
+  const surface=canvas.parentElement
+  const marker=e=>e.target.closest('.pin,.rackPin,.partPin,#boxMarker')
+  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
+   surface.addEventListener(type,e=>{
+    if(e.pointerType==='touch'&&!scrollTouch&&marker(e)&&(type==='pointerdown'||fingers.has(e.pointerId)))canvas['on'+type](e)
+   })
+  }
+  surface.addEventListener('click',e=>{
+   if(e.pointerType==='touch'&&!scrollTouch&&marker(e)&&wasDrag)e.stopImmediatePropagation()
+  },true)
+ }
  if(!boat){
  swap.onclick=()=>{closed=!closed;swap.textContent=closed?'Remove lid':'Fit blue lid';draw()}
  focusBox.hidden=true

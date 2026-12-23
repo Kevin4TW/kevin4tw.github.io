@@ -252,3 +252,13 @@ body .taxi .pics{margin-bottom:16px}
 body footer{padding-bottom:85px}
 @media(min-width:1700px){body section.taxi,body section.music,body section.sea,body #work{font-size:clamp(18px,1.04vw,25px)}}
 @media(max-width:850px){body #work #rackStage{width:100%}body section.taxi{padding-bottom:128px}}
+
+.touchHelp{display:none}
+@media(any-pointer:coarse){
+.touchHelp{display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:14px;line-height:1.35;margin:8px 0 12px}
+.touchHelp button,.zoompanel button{min-height:44px;min-width:44px;touch-action:manipulation}
+.touchHelp button{flex:none;white-space:nowrap;font-size:13px}
+.zoompanel input{min-height:36px}
+}
+
+.directTouch :is(.pin,.rackPin,.partPin,#boxMarker){touch-action:none!important}
