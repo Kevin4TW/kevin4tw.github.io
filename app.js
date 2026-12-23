@@ -37,7 +37,7 @@ showDesign()
 fish.onclick=()=>{if(!insideBoat.hidden)return;sharkInfo.scrollIntoView({block:'nearest'})}
 fish.tabIndex=0
 fish.addEventListener('keydown',e=>{if(e.key==='Enter')fish.click()})
-document.querySelector('.ocean').insertAdjacentHTML('beforeend','<small>Drag to rotate · Shift + wheel to zoom</small>')
+document.querySelector('.ocean').insertAdjacentHTML('beforeend','<small>Drag to rotate · Scroll to zoom</small>')
 mass.oninput=depth;depth()
 
 function slider(el,n,v,min,max,step,fn){let l=document.createElement('label');l.innerHTML=n+' <input type=range min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"> <output>'+v+'</output>';el.append(l);let r=l.firstElementChild;r.oninput=()=>{l.lastElementChild.value=r.value;fn()};return r}
@@ -491,7 +491,16 @@ function viewer(canvas,range,auto,boat){
  mode.onclick=()=>{pan=!pan;mode.setAttribute('aria-pressed',pan);canvas.style.setProperty('touch-action',pan?'none':'pan-y','important');canvas.style.cursor=pan?'move':'grab'}
  reset.onclick=()=>{pause();zoom=base;dx=dy=0;range.value=boat===4?-24:boat===3?-12:boat===2?38:boat?-28:-20;tilt=boat===3?.86:boat?.32:1.05;if(boat===true&&layer<2){tilt=1.49;range.value=0;zoom=layer===0?1.34:(version.selectedIndex?1.85:1.97)}
  if(pan)mode.click();draw()}
- canvas.addEventListener('wheel',e=>{if(!e.shiftKey||e.ctrlKey||e.metaKey||!(e.deltaY||e.deltaX))return;e.preventDefault();scaleBy(Math.exp(-Math.max(-300,Math.min(300,(e.deltaY||e.deltaX)*(e.deltaMode===1?18:e.deltaMode===2?240:1)))*.0016),2*e.offsetX/canvas.clientWidth-1,1-2*e.offsetY/canvas.clientHeight)},{passive:false})
+ canvas.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)return
+  const delta=e.deltaY||(e.shiftKey?e.deltaX:0)
+  if(!delta||(delta>0&&zoom<=base*.65)||(delta<0&&zoom>=base*4))return
+  e.preventDefault()
+  const pixels=delta*(e.deltaMode===1?18:e.deltaMode===2?240:1)
+  const r=canvas.getBoundingClientRect()
+  scaleBy(Math.exp(-Math.max(-300,Math.min(300,pixels))*.0016),
+   2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height)
+ },{passive:false})
  let startXY,wasDrag=false;
  if(boat===4)canvas.addEventListener('click',e=>{
   const r=boxMarker.getBoundingClientRect()
