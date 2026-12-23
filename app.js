@@ -463,7 +463,7 @@ function viewer(canvas,range,auto,boat){
  const panel=document.createElement('div')
  panel.className='zoompanel'
  panel.innerHTML='<button aria-label="Zoom out">−</button><input type=range min=65 max=400 step=1 value=100 aria-label="Model zoom"><button aria-label="Zoom in">+</button><output>100%</output><button aria-pressed=false>Pan</button><button>Reset</button>'
- ;(boat===4?rackStage:boat===true?hullView:boat?canvas:stage).after(panel)
+ ;(boat===4?rackStage:boat===true?hullView:boat===3?boardWrap:boat?canvas:stage).after(panel)
  const [minus,slider,plus,amount,mode,reset]=panel.children
  if(boat===4||boat===true||!boat){
   const wrap=boat===4?rackStage.parentElement:boat===true?openBoat.closest('section'):enclosure
