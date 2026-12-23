@@ -217,7 +217,31 @@ function restart(){
  syncPlayer()
 }
 function pauseAudio(){position=nowPlaying();playing=false;restart()}
-playerPlay.onclick=()=>{if(playing)return pauseAudio();if(!ac)prepare();ac.resume();playing=true;restart()}
+const audioNotice=document.createElement('p')
+audioNotice.setAttribute('role','status')
+audioNotice.hidden=true
+playerPlay.closest('.deck').after(audioNotice)
+playerPlay.onclick=async()=>{
+ if(playing)return pauseAudio()
+ if(playerPlay.disabled)return
+ playerPlay.disabled=true
+ audioNotice.hidden=true
+ try{
+  // Request media playback on iOS while the tap still has user activation.
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  if(!ac)prepare()
+  await Promise.race([ac.resume(),new Promise((_,reject)=>setTimeout(reject,3500))])
+  if(ac.state!=='running')throw Error('Audio unavailable')
+  if(document.hidden)return
+  playing=true
+  restart()
+ }catch{
+  playing=false
+  syncPlayer()
+  audioNotice.textContent='Audio couldn’t start. Check media volume and Silent Mode, then tap Play again.'
+  audioNotice.hidden=false
+ }finally{playerPlay.disabled=false}
+}
 function jump(t){position=Math.max(0,Math.min(duration,t));if(position===duration&&playing){playing=false;position=duration}restart()}
 scrub.oninput=()=>jump(+scrub.value)
 $('rewind').onclick=()=>jump(nowPlaying()-5)
