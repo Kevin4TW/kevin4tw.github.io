@@ -262,3 +262,72 @@ body footer{padding-bottom:85px}
 }
 
 .directTouch :is(.pin,.rackPin,.partPin,#boxMarker){touch-action:none!important}
+/* Narrow foldable cover displays */
+@media(max-width:360px){
+ body header,body section,body #about{width:89%;gap:24px;font-size:15px}
+ body #work{width:84%;font-size:15px}
+ body nav .row{gap:7px;padding-inline:8px}
+ body nav strong{padding-inline:7px}
+ body nav a{font-size:10px}
+ body #rail{display:none}
+ body h1{font-size:15vw}
+ body section h2,body #work h2{font-size:12vw}
+ .projectBoard b{font-size:23px}
+ .projectBoard a{gap:7px;font-size:12px}
+ .projectBoard svg{width:25px}
+ body .zoompanel{flex-wrap:wrap}
+ body .zoompanel input{min-width:46px}
+ .touchHelp{flex-wrap:wrap}
+ body .row,body .deck,body .controls{flex-wrap:wrap}
+ body footer{flex-wrap:wrap;overflow-wrap:anywhere}
+}
+/* Near-square unfolded screens and side-by-side panes */
+@media(min-width:680px) and (max-width:1100px) and (min-aspect-ratio:4/5), (horizontal-viewport-segments:2){
+ body header,body section,body #work{width:90%;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;font-size:15px;padding-block:86px}
+ body section.taxi,body section.sea,body section.music{padding-block:90px}
+ body section.taxi{padding-bottom:132px}
+ body #work{width:87%;padding-block:112px}
+ body header>*,body section>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ body h1{font-size:9vw}
+ body section h2,body #work h2{font-size:6vw}
+ body header .projectBoard{width:100%;margin-top:20px}
+ .projectBoard .copper{display:none}
+ .projectBoard a{font-size:13px;gap:10px;padding:12px 0;min-height:78px}
+ body .row,body .zoompanel,body .controls,.touchHelp{flex-wrap:wrap}
+ body .zoompanel input{min-width:48px}
+ body #rail{right:1%}
+ body #about{width:86%;max-width:850px;grid-template-columns:100%}
+ body .lab,body .ocean,body .botView,body .pcb{width:100%;min-width:0}
+ body .lab button,body select{max-width:100%}
+ body .music .credits{font-size:13px}
+}
+@media(horizontal-viewport-segments:2){
+ body header,body section,body #work,body #about .bio{width:94%;margin-inline:auto;display:grid;grid-template-columns:minmax(0,calc(env(viewport-segment-width 0 0) - 6vw)) minmax(0,calc(env(viewport-segment-width 1 0) - 6vw));justify-content:space-between;gap:0}
+ body #about{display:block;width:100%;align-content:center}
+ body #about .bio{padding-inline:2vw}
+}
+/* Wide and super-ultrawide displays */
+@media(min-width:1500px) and (min-aspect-ratio:2/1){
+
+ body header,body section,body #work,body #about{width:min(82%,165svh,2250px);margin-inline:auto;padding-block:clamp(88px,9svh,155px);min-height:100svh;font-size:clamp(17px,1.85svh,26px)}
+ body section.taxi,body section.music,body section.sea,body #work{font-size:clamp(17px,1.85svh,26px)}
+ body #work{padding-block:clamp(115px,12svh,190px)}
+ body section.taxi{padding-bottom:max(150px,14svh)}
+ body h1{font-size:clamp(96px,15svh,208px)}
+ body section h2,body #work h2,body #about h2{font-size:clamp(60px,8.3svh,116px)}
+ body :is(.row,small,summary,#sharkInfo summary,.lab p,#settling,#tip,#work #channels button,#work #channels b,.lab label,.music .pcb small,.taxi .botView small,.tools span,.btn,label,select,button:not(.pin),.music .pcb button,.lab button,.music .credits,.plotKey){font-size:clamp(14px,1.52svh,21px)}
+ body .zoompanel button,body nav .row,body .controls button{font-size:14px}
+ body .projectBoard a{font-size:clamp(16px,1.8svh,24px);min-height:clamp(88px,11svh,156px)}
+ body .projectBoard b{font-size:clamp(34px,4.2svh,60px)}
+ body .record{width:9svh}
+ body .taxi .lab #track{max-height:18svh}
+ body .pin{width:18px;height:18px;line-height:18px}
+ body #work #log,body .lab #plot{max-height:13svh}
+ body nav,body footer,body .zoompanel,body #keys,body .controls,body .music #tone{zoom:1.1}
+}
+@media(min-width:1500px) and (min-aspect-ratio:2/1){
+ body nav{width:min(92%,190svh,2520px);left:50%;right:auto;transform:translateX(-50%);zoom:1}
+ body nav .row,body nav strong{zoom:1.25}
+ body #pageNav{left:max(3%,calc(50% - 95svh),calc(50% - 1260px))}
+ body #rail{right:max(2%,calc(50% - 95svh),calc(50% - 1260px))}
+}
