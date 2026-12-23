@@ -1,0 +1,240 @@
+@media (hover:hover) and (pointer:fine){
+body{cursor:url("bolt-pointer.svg") 3 2,auto}
+a,button,select,summary,[role=slider],input{cursor:url("bolt-active.svg") 3 2,pointer}
+canvas:active{cursor:grabbing}
+}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+#sharkInfo{scroll-margin:22vh}
+#sharkInfo summary{font:bold 15px Clear,Arial;cursor:pointer}
+#sharkInfo p{margin:8px 0}
+#settling{font:600 13px monospace}
+#track{overflow:hidden}
+#rail a:before{content:"";position:absolute;inset:-7px}
+#rail a{position:relative}
+@media(max-width:850px),(pointer:coarse){
+ body button:not(.pin),body .music .pcb button,body #channels button,body select,body .btn{min-height:44px}
+ body #keys button{min-height:42px;padding:7px 10px;font-size:12px}
+ body input[type=range]{height:36px;margin-block:0}
+ body .zoompanel button{min-width:38px;padding-inline:7px}
+ body .zoompanel{gap:5px}
+ body nav .row a{padding-block:6px}
+ body nav .row{padding-block:4px}
+ body nav{top:max(8px,env(safe-area-inset-top))}
+ body #rail{gap:19px}
+ body .pin:after{content:"";position:absolute;inset:-4px}
+ body footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ body #boardWrap .shaft{width:26px}
+}
+@media(max-width:850px){
+ body #work{width:80%}
+ #world #canopy .edge.e1 svg,#world #canopy .edge.e3 svg{max-width:74px}
+ body header,body section,body #work,body #about{max-width:590px}
+ body .music .pcb canvas,body .botView canvas{touch-action:none}
+ body footer a{font-size:clamp(13px,3.6vw,18px)}
+}
+@media(min-width:851px) and (max-width:1100px){
+ body header,body section,body #work,body #about{width:86%;font-size:16px}
+ body h1{font-size:9vw}body section h2,body #work h2{font-size:6.4vw}
+ body #work .pics img{height:160px}
+}
+@media(min-width:1700px){
+ body header,body section,body #work,body #about{width:84%;max-width:none;font-size:1.35vw;padding-block:7vw}
+ body h1{font-size:9.5vw}body section h2,body #work h2{font-size:5.4vw}
+ body header #stage,body header canvas,body .sea canvas,body #boardWrap,body .music .pcb canvas,body .taxi .botView canvas{width:100%;max-width:34vw}
+ body nav,body footer,body .zoompanel,body #keys,body .controls,body .music #tone{zoom:var(--tv,1)}
+ body .row,body small,body summary,body #sharkInfo summary,body .lab p,body #settling,body #tip,body #work #channels button,body #work #channels b,body .lab label,body .music .pcb small,body .taxi .botView small,body .tools span,body .btn,body label,body select,body button:not(.pin),body .music .pcb button,body .lab button{font-size:1.04vw}
+ body .zoompanel button,body .controls button,body nav .row{font-size:14px}
+ body #keys button{font-size:13px}
+ body .pin{width:1vw;height:1vw;line-height:1vw}
+ body #work .pics img{height:11vw}body #work #log,body .lab #plot{max-height:6vw}
+ body .record{width:7vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+body[data-i="0"]{--pointer:url("pointer0.svg") 3 2;}
+body[data-i="1"]{--pointer:url("pointer1.svg") 3 2;}
+body[data-i="2"]{--pointer:url("pointer2.svg") 3 2;}
+body[data-i="3"]{--pointer:url("pointer3.svg") 3 2;}
+body[data-i="4"]{--pointer:url("pointer4.svg") 3 2;}
+body[data-i="5"]{--pointer:url("pointer5.svg") 3 2;}
+@media(hover:hover) and (pointer:fine){
+ body[data-i],body[data-i] :is(a,button,input,select,canvas,summary,[role=slider]){cursor:var(--pointer),auto}
+ body[data-i] canvas:active{cursor:grabbing}
+}
+body .taxi .lab #plot{max-height:none;margin:2px 0;display:block;width:100%}
+body .taxi .lab #track{max-height:165px}
+.plotKey,#settling{font:600 13px/1.6 monospace}
+body .music .credits{font-size:14px;line-height:1.5;max-width:52ch}
+body .taxi .lab #gains label{margin:7px 0}
+body .taxi .lab #gains input{accent-color:#422163}
+body .taxi #plot polyline{animation:none}
+@media(min-width:1700px){body .taxi .lab #track{max-height:10vw}body .music .credits,.plotKey,#settling{font-size:1vw}}
+
+body .zoompanel button:nth-child(1),body .zoompanel button:nth-child(3){font-size:19px;line-height:1.25}
+body .zoompanel button{min-height:36px}
+#hullName{color:var(--accent);font:700 18px Clear;margin:14px 0 0}
+.transport{color:#ffe3c9;font:14px Clear;font-variant-numeric:tabular-nums}
+.timeline,.deck,.transportKeys,.volumeKeys{display:flex;align-items:center;gap:10px}
+.deck{justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.timeline input{flex:1;min-width:0}
+.transport input{accent-color:#ffbb99;cursor:pointer;height:24px;margin:0}
+body .music .transport button:not(#resetMix){display:grid;place-items:center;width:38px;height:42px;padding:0;min-height:0;background:none;color:inherit}
+body .music .transport #play{border-radius:50%;background:#ffd0aa;color:#401936;width:48px;height:48px}
+.transport button svg{margin:0;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.transport svg text{fill:currentColor;text-anchor:middle;stroke:none;font:bold 14px Clear}
+#play svg{fill:currentColor;stroke:none}
+.pauseIcon,.playing .startIcon,.slash,#mute[aria-label=Unmute] .waves{display:none}
+.playing .pauseIcon,#mute[aria-label=Unmute] .slash{display:block}
+#level{width:clamp(70px,7vw,128px)}
+#loudness{min-width:38px}
+.volumeKeys,.transportKeys{gap:4px}
+body .music #resetMix{margin:0}
+@media(max-width:600px){.deck{justify-content:center}.volumeKeys{order:3;width:100%}#level{flex:1}.zoompanel{flex-wrap:wrap}body .zoompanel button{min-height:42px}}
+@media(hover:hover) and (pointer:fine){body[data-i] canvas{cursor:var(--hand),grab!important}body[data-i] canvas:active{cursor:var(--grip),grabbing!important}}
+
+body[data-i="0"]{--hand:url("hand0.svg") 15 15;--grip:url("grip0.svg") 15 15}
+body[data-i="1"]{--hand:url("hand1.svg") 15 15;--grip:url("grip1.svg") 15 15}
+body[data-i="2"]{--hand:url("hand2.svg") 15 15;--grip:url("grip2.svg") 15 15}
+body[data-i="3"]{--hand:url("hand3.svg") 15 15;--grip:url("grip3.svg") 15 15}
+body[data-i="4"]{--hand:url("hand4.svg") 15 15;--grip:url("grip4.svg") 15 15}
+body[data-i="5"]{--hand:url("hand5.svg") 15 15;--grip:url("grip5.svg") 15 15}
+#gains label{grid-template-columns:20px minmax(0,1fr) 6ch;align-items:center;gap:8px}
+#gains output{text-align:right;font-variant-numeric:tabular-nums}
+#gains input{margin:0;touch-action:pan-y}
+
+.music .blend{display:flex;align-items:center;gap:12px;font: bold 14px monospace;color:#ffd4b4}
+.blend input{flex:1;min-width:0;accent-color:#ffb28f}
+.blend output{width:4ch;text-align:right}
+#openCircuit{display:block;margin-top:10px}
+#circuitGuide{width:min(92vw,620px);max-height:90dvh;border:1px solid #ffa782;background:#301526;color:#fff3e9;border-radius:16px;padding:clamp(14px,3vw,26px);overflow:auto}
+#circuitGuide::backdrop{background:#120812ce}
+#circuitGuide h3{font:700 26px Clear;margin:12px 0}
+#circuitGuide .sheet{overflow:hidden;border-radius:8px;background:white;width:100%;max-width:50vh;margin:auto}
+#circuitGuide .sheet img{display:block;width:100%;height:auto;max-height:none}
+#circuitGuide p{font:16px/1.45 Clear;margin:16px 0}
+#circuitGuide button:disabled{opacity:.35}
+#circuitGuide button,#openCircuit{background:#ffc39d!important;color:#321425!important} #circuitGuide button:hover,#openCircuit:hover{background:#ffe2c9!important}
+
+#circuitGuide .sheet{display:block;max-width:100%;cursor:zoom-in}#circuitGuide .sheet img{max-height:44dvh;object-fit:contain;background:#fffdf7}#circuitGuide .sheetNote{display:block;margin-top:9px;font-size:11px;color:#ffc39d}
+
+body .music .bars{display:flex;justify-content:space-around;align-items:center;height:46px;margin:12px 0 0;background:#180f1e;border-radius:9px}
+.music .bars span{--lamp:#48ff91;display:flex;align-items:center;gap:6px;font:700 clamp(10px,2.6vw,13px) monospace;color:#fce1cd}
+.music .bars span:nth-child(3){--lamp:#ffc442}
+.music .bars span:nth-child(4){--lamp:#ff5945}
+body .music .bars span i{animation:none!important;flex:none;width:12px;height:12px;border-radius:50%;background:#48343d;box-shadow:inset 0 1px 3px #100913}
+body .music .bars span.on i{background:var(--lamp);box-shadow:0 0 10px var(--lamp),inset 1px 2px 3px #fff9}
+.music .peakLabel{display:block;text-align:center;font-size:10px;margin:6px 0}
+#liveDiagram svg{display:block;width:100%;height:auto;max-height:44dvh;background:#fffdf7}
+#liveDiagram .indicator.on{fill:#22ed79;fill-opacity:.58}
+#liveDiagram .indicator.on:nth-last-child(2){fill:#ffa500}
+#liveDiagram .indicator.on:last-child{fill:#ff412c}
+#work .rackView{margin:10px auto;max-width:490px;text-align:center}
+#work #rackModel{display:block;margin:auto;width:min(100%,48vh);touch-action:none}
+#work .rackView button{background:#12392f;color:#ebffe4}
+#work .rackView output{color:#12392f}
+#work .rackView .row{justify-content:center;gap:14px}
+#work .rackView .zoompanel,.boatOptions,#boatKeys{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#work .rackView .zoompanel{justify-content:center}
+#work .rackView input{max-width:105px}
+#hullView{position:relative;width:min(100%,46vh);margin:auto}
+#hullView #fish{display:block;width:100%;margin:0;touch-action:none}
+#hullView .partPin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;padding:0!important;border:1px solid #112132;box-shadow:0 1px 4px #0008;font:bold 12px monospace}
+body .sea :is(.partPin,#boatKeys button)[aria-pressed=true]{background:#ffda77;color:#162737}
+#boatKeys button,.boatOptions button{font-size:12px;padding:8px}
+#insideBoat{margin:8px 0}
+#boatNote{font-size:15px;line-height:1.4}
+#insideBoat[hidden],#liftTray[hidden],#hullView [hidden]{display:none!important}
+@media(max-width:600px){#work .rackView input{max-width:78px}#work .rackView button{padding:7px}.boatOptions select{max-width:100%}}
+body #hullView button.partPin{min-height:0;min-width:0}
+@media(min-width:851px){
+ body #work .rackView,body #work .rackView .row,body #work .rackView .zoompanel{margin-block:4px}
+ body #work #rackModel{width:min(100%,40vh)}
+ body #work p,body .sea p{font-size:clamp(15px,1.8vh,19px);line-height:1.38;margin:8px 0}
+ body #work h2,body .sea h2{font-size:clamp(48px,7vh,90px);margin:5px 0}
+ body #hullView{width:min(100%,43vh)}
+ body .sea .ocean .zoompanel,body .sea .ocean .row{margin-block:5px}
+}
+
+#boatSeals{margin:8px 0 16px;color:inherit}#boatSeals summary{color:#a8ecff;font-weight:700}#boatKeys button{padding:7px 9px}
+
+#hullView .starPin{transform:translate(-50%,7px)}
+#hullView .portPin{transform:translate(-50%,calc(-100% - 7px))}
+#hullView :is(.starPin,.portPin):after{content:"";position:absolute;left:9px;width:2px;height:8px;background:#c3f5ff;pointer-events:none}
+#hullView .starPin:after{bottom:100%}
+#hullView .portPin:after{top:100%}
+#hullView{overflow:hidden}
+#work .psuProject{display:inline-block;color:#094531;font:700 16px Clear;border-bottom:2px solid #387854;margin-bottom:8px}
+#work .psuProject:hover{color:#082e21;border-color:currentColor}
+body #work #rackModel{width:min(100%,43vh);height:auto;aspect-ratio:1}
+#rackChoice{background:#153f31;color:#effde3;font:700 13px monospace;padding:8px;border-radius:6px;max-width:100%}
+.plumbing{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;margin:10px auto;font:700 13px Clear}
+.plumbing span:before{content:"";display:inline-block;width:10px;height:10px;background:#09c1e8;border:1px solid #17352b70;border-radius:50%;margin-right:5px}
+.plumbing span:nth-child(2):before{background:#0cad64}.plumbing span:last-child:before{background:#df872b}
+#work figure>small:first-child{display:block;margin-bottom:14px}
+@media(min-width:851px){body #work #log{max-height:110px}}
+#work .labDate{display:block;margin:18px 0 12px}
+@media(min-width:851px){body #work #rackModel{width:min(100%,39vh)}#work>div:first-of-type{text-align:center}}
+@media(max-width:850px){#work h2{text-align:center}}
+#audioWave{height:54px;display:flex;align-items:center;gap:clamp(2px,.25vw,4px);margin:15px 0 18px}
+#audioWave i{flex:1;height:100%;border-radius:99px;background:#ffb18d;transition:transform 85ms linear}
+@media(prefers-reduced-motion:reduce){#audioWave i{transition:none}}
+body header{align-items:center}
+.projectBoard{position:relative;width:83%;margin-left:auto}
+.projectBoard small{position:absolute;bottom:105%}
+.projectBoard a{display:flex;gap:18px;align-items:center;text-decoration:none;color:#d9f5e9;border-bottom:1px solid #c1f7df38;padding:18px 6px;font:15px Clear;min-height:100px}
+.projectBoard a:hover,.projectBoard a:focus-visible{background:#b2f2d509;color:white}
+.projectBoard svg{width:42px;fill:none;stroke:var(--trace);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.projectBoard b{display:block;color:#fff;font:700 clamp(26px,2.5vw,46px)/1.1 Big;text-transform:uppercase;letter-spacing:.025em;margin-bottom:4px}
+.projectBoard em{font:24px Clear;color:var(--trace);margin-left:auto;transition:transform .2s}
+.projectBoard a:hover em{transform:translate(4px,4px)}
+.copper{position:absolute;inset:0 102% 0 -24%;pointer-events:none}
+.copper svg{width:100%;height:100%;stroke:#95ecbd70;stroke-width:1.5}
+.copper svg path{stroke-dasharray:4 5;animation:conduct 4s linear infinite}
+@keyframes conduct{to{stroke-dashoffset:-90}}
+@media(prefers-reduced-motion:reduce){.copper svg path{animation:none}}
+@media(max-width:850px){.projectBoard{width:100%;margin-top:30px}.projectBoard a{min-height:76px;font-size:13px;gap:11px;padding:12px 0}.copper{display:none}.projectBoard svg{width:32px}}
+#rackStage{position:relative;width:min(100%,39vh);margin:auto}
+#work #rackStage #rackModel{width:100%}
+#work .rackView #boxMarker{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;min-height:0;border-radius:50%;border:2px solid white;background:#214ede;color:white;font:700 19px/20px Arial;padding:0;box-shadow:0 0 0 5px #214ede38}
+#work #inspectBox{margin:6px auto;background:#193f6d;color:white}
+#enclosure{width:min(94vw,670px);max-height:90dvh;padding:0;border:1px solid #76be95;border-radius:16px;background:#102e27;color:#e3fce5;overflow:auto}
+#enclosure::backdrop{background:#031917cd}
+body:has(#enclosure[open]){overflow:hidden}
+#enclosure figure{padding:18px;background:radial-gradient(ellipse at center,#286456,#092820)}
+#enclosure #stage{width:min(100%,58vh);margin:auto}
+#enclosure .controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#enclosure #part{order:-1;color:#c2fa81}
+#enclosure #closeBox{order:3}
+#enclosure #tip{min-height:64px}
+#enclosure button{font-size:12px}
+#enclosure #keys button{font-size:12px}
+#enclosure #focusBox[hidden]{display:none}
+@media(max-width:540px){#enclosure #part{width:100%}#enclosure figure{padding:12px}#enclosure .row input{width:84px}#enclosure .zoompanel input{width:76px}}
+#pageNav{position:fixed;z-index:90;bottom:max(15px,env(safe-area-inset-bottom));left:3%;display:flex;align-items:center;border-radius:36px;background:#092727ed;color:#fbf9ef;padding:3px 7px;box-shadow:0 3px 14px #001a1a22}
+#pageNav button{background:none;color:inherit;border:0;border-radius:26px;min-width:40px;padding:6px 10px;font:700 20px/1.2 monospace}
+#pageNav button:last-child{font-size:13px;padding-inline:14px}
+#pageNav button:disabled{opacity:.35}
+#pageNav button[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){
+body :is(button,.btn,nav a,.psuProject,.projectBoard a,summary,[role=slider]){transition:scale .16s ease,background-color .16s ease}
+body :is(button:enabled,.btn,nav a,.psuProject,summary,[role=slider]):hover{scale:1.055}
+body .projectBoard a:hover{scale:1.025}
+#pageNav button:enabled:hover{background:#ffffff20;scale:1.09}
+}
+@media(prefers-reduced-motion:reduce){body :is(button,.btn,nav a,.psuProject,.projectBoard a,summary,[role=slider]){transition:none!important}}
+body label.labelToggle{display:inline-flex;align-items:center;gap:6px;margin:5px 8px;font:700 13px Clear;vertical-align:middle;white-space:nowrap}
+body label.labelToggle input{width:16px;height:16px;margin:0}
+#rackStage{isolation:isolate}
+#work .rackView #boxMarker{width:18px;height:18px;font-size:14px;line-height:15px;border-width:1px;box-shadow:0 0 0 2px #214ede44;z-index:2}
+#work .rackView button.rackPin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:15px;height:15px;min-height:0;padding:0;border:1px solid #174735;background:#f9ffe5;color:#102e27;font:bold 10px/13px monospace;box-shadow:0 1px 3px #0005}
+#work .rackView button.rackPin:is(:hover,:focus,.chosen){background:#c2fa81}
+.rackPin:after,#boxMarker:after{content:"";position:absolute;inset:-4px}
+#rackNote{position:absolute;bottom:0;left:0;right:0;z-index:4;background:#092727f5;color:white;padding:9px 12px;border-radius:9px;text-align:left;font:14px/1.35 Clear;pointer-events:none}
+#rackNote b{color:#c2fa81;display:block}
+#rackNote.atTop{top:0;bottom:auto}
+.noLabels :is(.rackPin,#boxMarker,#rackNote,.plumbing,.pin,#keys,#tip,.partPin,#insideBoat){display:none!important}
+#hullView button.partPin{width:17px;height:17px;font-size:10px}
+#hullView :is(.starPin,.portPin):after{left:7px}
+
+.rackPin:before{content:"";position:absolute;pointer-events:none;left:50%;top:50%;width:max(0px,calc(var(--leader) - 7px));margin-left:7px;height:1px;background:#f9ffe5;box-shadow:0 1px 1px #092727;transform-origin:-7px center;transform:rotate(var(--direction))}
