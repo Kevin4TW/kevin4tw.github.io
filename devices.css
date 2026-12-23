@@ -238,3 +238,25 @@ body label.labelToggle input{width:16px;height:16px;margin:0}
 #hullView :is(.starPin,.portPin):after{left:7px}
 
 .rackPin:before{content:"";position:absolute;pointer-events:none;left:50%;top:50%;width:max(0px,calc(var(--leader) - 7px));margin-left:7px;height:1px;background:#f9ffe5;box-shadow:0 1px 1px #092727;transform-origin:-7px center;transform:rotate(var(--direction))}
+
+body #world{position:absolute;inset:0 0 auto;overflow:hidden}
+body #world>div{bottom:auto;opacity:1;transition:none;overflow:hidden}
+body header,body section,body #work,body #about{opacity:1!important;transform:none!important;transition:none!important;color:var(--ink)}
+body header{--ink:#ecfff5;--accent:#c2f76c}
+body #work{--ink:#103d2b;--accent:#16613d;padding-block:clamp(120px,10vw,190px)}
+body .sea{--ink:#e2faff;--accent:#87e6ff}
+body section.taxi{--ink:#1e1a0d;--accent:#382514;padding-bottom:150px}
+body .music{--ink:#fff0db;--accent:#ffc1a0}
+body #about{--ink:#29162d;--accent:#7a2645}
+body #world .city .road{bottom:0}
+body #world .city .road svg{max-height:100%}
+body #work #rackStage{width:min(100%,54svh)}
+body #work #rackStage #rackModel,body #hullView #fish,body canvas{touch-action:pan-y!important}
+body #hullView,body .taxi .botView canvas,body #boardWrap,body .music .pcb #boardWrap canvas{width:100%;max-width:100%}
+body #enclosure{width:min(94vw,850px)}
+body #enclosure #stage{width:min(100%,76svh)}
+body .taxi .pics img{width:100%;object-fit:contain;height:clamp(120px,16svh,220px)}
+body .taxi .pics{margin-bottom:16px}
+body footer{padding-bottom:85px}
+@media(min-width:1700px){body section.taxi,body section.music,body section.sea,body #work{font-size:clamp(18px,1.04vw,25px)}}
+@media(max-width:850px){body #work #rackStage{width:100%}body section.taxi{padding-bottom:128px}}

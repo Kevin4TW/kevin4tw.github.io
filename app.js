@@ -37,7 +37,7 @@ showDesign()
 fish.onclick=()=>{if(!insideBoat.hidden)return;sharkInfo.scrollIntoView({block:'nearest'})}
 fish.tabIndex=0
 fish.addEventListener('keydown',e=>{if(e.key==='Enter')fish.click()})
-document.querySelector('.ocean').insertAdjacentHTML('beforeend','<small>Drag to rotate · Scroll to zoom</small>')
+document.querySelector('.ocean').insertAdjacentHTML('beforeend','<small>Drag to rotate · Shift + wheel to zoom</small>')
 mass.oninput=depth;depth()
 
 function slider(el,n,v,min,max,step,fn){let l=document.createElement('label');l.innerHTML=n+' <input type=range min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"> <output>'+v+'</output>';el.append(l);let r=l.firstElementChild;r.oninput=()=>{l.lastElementChild.value=r.value;fn()};return r}
@@ -328,7 +328,7 @@ enclosure.addEventListener('close',()=>{if(spin.textContent.includes('Pause'))sp
 function viewer(canvas,range,auto,boat){
  const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true})
  if(!gl){if(boat===4){canvas.parentElement.hidden=true;rackChoice.hidden=true;rackSpin.parentElement.hidden=true;return}if(boat===true)openBoat.hidden=true;if(boat===3)pots.forEach(p=>p.hit.hidden=true);canvas.hidden=true;$(boat===3?'boardStill':boat===2?'botStill':boat?'fishStill':'fallback').hidden=false;range.disabled=auto.disabled=true;if(!boat){swap.disabled=focusBox.disabled=true;pins.forEach(b=>b.hidden=true)};return}
- let tilt=boat===3?.86:boat?.32:1.05,zoom=boat===4?1.06:boat===3?2.04:boat?1.48:1.12,closed=true,timer
+ let tilt=boat===3?.86:boat?.32:1.05,zoom=boat===4?.94:boat===3?1.77:boat===2?1.17:boat?1.27:1.02,closed=true,timer
  const program=gl.createProgram()
  function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
  shader(gl.VERTEX_SHADER,'layout(location=0) in vec3 pos;layout(location=1) in vec3 color;out vec3 col;out vec3 point;uniform vec2 angle;uniform float zoom;uniform float aspect;uniform vec3 turns;uniform bool mixer;uniform float lamps;out vec3 emission;uniform vec2 shift;uniform float originX;void main(){vec3 q=pos;q.x-=originX;emission=vec3(0.); if(mixer){  vec3 mm=pos*(32767./236.8)+vec3(51.,44.,6.);  float k=round((mm.x-23.)/9.);  float d=length(vec2(mm.x-23.-9.*k,mm.y-26.));  if(k>=0. && k<=3. && k<lamps && mm.z>1. && d<2.35)  emission=k<2.?vec3(.19,1.,.48):(k<3.?vec3(1.,.72,.06):vec3(1.,.13,.08)); } if(mixer && q.z>.044){vec2 h=vec2(.04336,.05782);float t=turns.x;if(q.x>.2){h.x=.3469;t=turns.y;if(q.y<0.){h.y=-.0795;t=turns.z;}}vec2 rel=q.xy-h;if(length(rel)<.026)q.xy=h+mat2(cos(t),sin(t),-sin(t),cos(t))*rel;}float c=cos(angle.x),s=sin(angle.x),u=cos(angle.y),v=sin(angle.y);float r=q.x*s+q.y*c;point=vec3(q.x*c-q.y*s,r*v+q.z*u,r*u-q.z*v);gl_Position=vec4(point*vec3(aspect*zoom,zoom,.6),1.);gl_Position.xy+=shift;col=color;}')
@@ -464,10 +464,10 @@ function viewer(canvas,range,auto,boat){
  }
  slider.oninput=()=>scaleBy(+slider.value*base/(100*zoom))
  plus.onclick=()=>scaleBy(1.25);minus.onclick=()=>scaleBy(.8)
- mode.onclick=()=>{pan=!pan;mode.setAttribute('aria-pressed',pan);canvas.style.cursor=pan?'move':'grab'}
- reset.onclick=()=>{pause();zoom=base;dx=dy=0;range.value=boat===4?-24:boat===3?-12:boat===2?38:boat?-28:-20;tilt=boat===3?.86:boat?.32:1.05;if(boat===true&&layer<2){tilt=1.49;range.value=0;zoom=layer===0?1.56:(version.selectedIndex?2.16:2.35)}
+ mode.onclick=()=>{pan=!pan;mode.setAttribute('aria-pressed',pan);canvas.style.setProperty('touch-action',pan?'none':'pan-y','important');canvas.style.cursor=pan?'move':'grab'}
+ reset.onclick=()=>{pause();zoom=base;dx=dy=0;range.value=boat===4?-24:boat===3?-12:boat===2?38:boat?-28:-20;tilt=boat===3?.86:boat?.32:1.05;if(boat===true&&layer<2){tilt=1.49;range.value=0;zoom=layer===0?1.34:(version.selectedIndex?1.85:1.97)}
  if(pan)mode.click();draw()}
- canvas.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||!e.deltaY)return;e.preventDefault();scaleBy(Math.exp(-Math.max(-300,Math.min(300,e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?240:1)))*.0016),2*e.offsetX/canvas.clientWidth-1,1-2*e.offsetY/canvas.clientHeight)},{passive:false})
+ canvas.addEventListener('wheel',e=>{if(!e.shiftKey||e.ctrlKey||e.metaKey||!(e.deltaY||e.deltaX))return;e.preventDefault();scaleBy(Math.exp(-Math.max(-300,Math.min(300,(e.deltaY||e.deltaX)*(e.deltaMode===1?18:e.deltaMode===2?240:1)))*.0016),2*e.offsetX/canvas.clientWidth-1,1-2*e.offsetY/canvas.clientHeight)},{passive:false})
  let startXY,wasDrag=false;
  if(boat===4)canvas.addEventListener('click',e=>{
   const r=boxMarker.getBoundingClientRect()
