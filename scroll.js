@@ -62,9 +62,9 @@ const pager=document.createElement('div')
 pager.id='pageNav'
 pager.setAttribute('role','navigation')
 pager.setAttribute('aria-label','Section navigation')
-pager.innerHTML='<button aria-label="Previous section">←</button><button aria-label="Next section">→</button><button>Back to top ↑</button>'
+pager.innerHTML='<button aria-label="Previous section">←</button><button aria-label="Next section">→</button>'
 document.body.append(pager)
-const [prevPage,nextPage,topPage]=pager.children
+const [prevPage,nextPage]=pager.children
 function visitPage(i){
  if(i<0||i>=pages.length)return
  pages[i].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -74,12 +74,10 @@ function syncNav(){
  const i=Number(document.body.dataset.i)
  prevPage.disabled=i===0
  nextPage.disabled=i===pages.length-1
- topPage.hidden=i===0
  prevPage.title=labels[i-1]||'Previous section'
  nextPage.title=labels[i+1]||'Next section'
 }
 prevPage.onclick=()=>visitPage(+document.body.dataset.i-1)
 nextPage.onclick=()=>visitPage(+document.body.dataset.i+1)
-topPage.onclick=()=>visitPage(0)
 new MutationObserver(syncNav).observe(document.body,{attributes:true,attributeFilter:['data-i']})
 syncNav()
