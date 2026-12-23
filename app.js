@@ -129,7 +129,7 @@ const pots=[['Bass',57,52,-12,12,0],['Treble',99,52,-12,12,0],['Vocals',99,33,0,
  }
  if(ac){
   if(i===2){
-   backGain.gain.setTargetAtTime(1-pot.value/100,ac.currentTime,.012)
+   backGain.gain.setTargetAtTime(1,ac.currentTime,.012)
    vocalGain.gain.setTargetAtTime(pot.value/100,ac.currentTime,.012)
   }else filters[i].gain.setTargetAtTime(pot.value,ac.currentTime,.012)
  }
@@ -184,7 +184,7 @@ function paintWave(active){
 }
 const playerPlay=$('play'),scrub=$('scrub'),level=$('level')
 let decoded,master,sources=[],playing=false,position=0,started=0,prevVolume=65
-const duration=32
+const duration=32.542375
 paintWave(false)
 function prepare(){
  ac=new AudioContext()
@@ -194,7 +194,7 @@ function prepare(){
 
  filters[0].connect(filters[1]).connect(master).connect(ac.createDynamicsCompressor()).connect(ac.destination)
  backGain=ac.createGain();vocalGain=ac.createGain()
- backGain.gain.value=1-pots[2].value/100;vocalGain.gain.value=pots[2].value/100
+ backGain.gain.value=1;vocalGain.gain.value=pots[2].value/100
  backGain.connect(filters[0]);vocalGain.connect(filters[0])
  decoded=[musicTrack,voiceTrack].map(s=>{const raw=atob(s),buf=ac.createBuffer(1,raw.length/2,24000),data=buf.getChannelData(0);for(let j=0;j<data.length;j++)data[j]=((raw.charCodeAt(j*2)+256*raw.charCodeAt(j*2+1))<<16>>16)/32768;return buf})
 }

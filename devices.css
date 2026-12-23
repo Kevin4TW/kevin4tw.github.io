@@ -239,15 +239,7 @@ body label.labelToggle input{width:16px;height:16px;margin:0}
 
 .rackPin:before{content:"";position:absolute;pointer-events:none;left:50%;top:50%;width:max(0px,calc(var(--leader) - 7px));margin-left:7px;height:1px;background:#f9ffe5;box-shadow:0 1px 1px #092727;transform-origin:-7px center;transform:rotate(var(--direction))}
 
-body #world{position:absolute;inset:0 0 auto;overflow:hidden}
-body #world>div{bottom:auto;opacity:1;transition:none;overflow:hidden}
-body header,body section,body #work,body #about{opacity:1!important;transform:none!important;transition:none!important;color:var(--ink)}
-body header{--ink:#ecfff5;--accent:#c2f76c}
-body #work{--ink:#103d2b;--accent:#16613d;padding-block:clamp(120px,10vw,190px)}
-body .sea{--ink:#e2faff;--accent:#87e6ff}
-body section.taxi{--ink:#1e1a0d;--accent:#382514;padding-bottom:150px}
-body .music{--ink:#fff0db;--accent:#ffc1a0}
-body #about{--ink:#29162d;--accent:#7a2645}
+body #work{padding-block:clamp(120px,10vw,190px)}body section.taxi{padding-bottom:150px}
 body #world .city .road{bottom:0}
 body #world .city .road svg{max-height:100%}
 body #work #rackStage{width:min(100%,54svh)}
